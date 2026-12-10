@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(aws:*)",
+      "Bash(az:*)",
+      "Bash(gcloud:*)",
+      "Bash(terraform:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}
