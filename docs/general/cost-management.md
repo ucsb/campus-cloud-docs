@@ -2,7 +2,7 @@
 title: Costs & Billing
 description: Cloud pricing, UC discounts, and how to manage your cloud spending
 permalink: /docs/general/cost-management
-last_reviewed: 2026-10-21
+last_reviewed: 2026-12-14
 redirect_from:
   - /docs/bestpractices/costmodels
   - /docs/aws/quicksight
@@ -234,7 +234,9 @@ the class — they are not self-service student accounts.
 AWS does not offer a direct credits-to-faculty program;
 [AWS Academy](https://aws.amazon.com/training/awsacademy/) provides free
 curriculum with a Learner Lab sandbox but requires institutional membership and
-uses pre-built courses.
+uses pre-built courses. For short hands-on assignments in your own course, UCSB
+offers [Innovation Sandbox]({{ "/docs/aws/innovation-sandbox" | relative_url }})
+accounts: one per student, each with a spending limit.
 
 Programs change frequently — check each provider's site for current eligibility,
 deadlines, and award amounts.

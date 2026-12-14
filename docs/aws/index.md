@@ -2,7 +2,7 @@
 title: AWS Overview
 description: Overview of the UCSB Campus Cloud AWS environment — accounts, regions, default configuration, and how to access it.
 permalink: /docs/aws/
-last_reviewed: 2026-10-23
+last_reviewed: 2026-12-14
 ---
 
 # AWS at UCSB
@@ -38,6 +38,9 @@ UCSB Gateway. In addition to the standard form fields, be ready to provide:
 
 After your PO is approved, the Cloud Team will provision the account within
 approximately 2 business days and send a confirmation email.
+
+Need an account for only a few days — for a class assignment, a workshop, or a
+quick experiment? See [Innovation Sandbox]({{ "/docs/aws/innovation-sandbox" | relative_url }}).
 
 ---
 
@@ -109,5 +112,6 @@ because the templates are already configured for UCSB compliance requirements.
 * [Security]({{ "/docs/aws/security" | relative_url }})
 * [Service Catalog]({{ "/docs/aws/service-catalog" | relative_url }})
 * [Identity Center]({{ "/docs/aws/identity-center" | relative_url }})
+* [Innovation Sandbox]({{ "/docs/aws/innovation-sandbox" | relative_url }})
 * [Cost Management]({{ "/docs/general/cost-management" | relative_url }})
 * [Support]({{ "/docs/general/support" | relative_url }})

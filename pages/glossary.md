@@ -2,7 +2,7 @@
 title: Glossary
 description: Definitions of terms specific to the UCSB Campus Cloud.
 permalink: /glossary/
-last_reviewed: 2026-10-23
+last_reviewed: 2026-12-14
 ---
 
 # Glossary
@@ -38,9 +38,11 @@ that need a campus-specific definition.
 | **Guardrails** | Policy controls enforced across all provider accounts. Implemented as SCPs (AWS), Azure Policy (Azure), or Org Policies (GCP). |
 | **HIPAA** | Health Insurance Portability and Accountability Act — federal law governing protected health information (PHI). Accounts handling PHI need additional controls; classified as Protection Level p4. |
 | **IAP** | Identity-Aware Proxy — GCP service that controls access to applications based on user identity rather than network location. Used for browser-based SSH/RDP connections. |
+| **Innovation Sandbox** | Short-term AWS accounts with a spending limit and end date, used for classes, workshops, and quick experiments. Everything in the account is deleted when the lease ends. See [AWS Innovation Sandbox]({{ "/docs/aws/innovation-sandbox" | relative_url }}). |
 | **IS-3 (UC Policy)** | University of California [Electronic Information Security Policy](https://policy.ucop.edu/advanced-search.html?action=search&op=results&lookup=1&keywords=IS-3&search=Search). Requires data classification and appropriate protections. |
 | **ITAR** | International Traffic in Arms Regulations — U.S. export-control regulations for defense-related data and services. Classified as Protection Level p4. |
 | **LDAP** | Lightweight Directory Access Protocol — protocol for accessing directory services such as Active Directory. |
+| **Lease** | A period during which one person uses an [Innovation Sandbox]({{ "/docs/aws/innovation-sandbox" | relative_url }}) account. It ends when it reaches its time or spending limit. |
 | **NAT** | Network Address Translation — allows resources in a private subnet to reach the internet without a public IP address. Implemented as NAT Gateway (AWS) or Cloud NAT (GCP). |
 | **NIST 800-171** | Federal security standard for protecting CUI. New and imported Campus Cloud accounts include controls aligned to this standard. |
 | **NSG** | Network Security Group — Azure firewall rules that filter inbound and outbound traffic to resources in a virtual network. |

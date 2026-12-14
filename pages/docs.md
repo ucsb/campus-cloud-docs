@@ -3,7 +3,7 @@ layout: page
 title: Documentation
 description: Full index of all Campus Cloud documentation pages.
 permalink: /docs/
-last_reviewed: 2026-05-29
+last_reviewed: 2026-12-14
 ---
 
 # Documentation
@@ -40,6 +40,7 @@ navigate or jump directly to a section below.
 - [Security]({{ "/docs/aws/security" | relative_url }})
 - [Service Catalog]({{ "/docs/aws/service-catalog" | relative_url }})
 - [Identity Center]({{ "/docs/aws/identity-center" | relative_url }})
+- [Innovation Sandbox]({{ "/docs/aws/innovation-sandbox" | relative_url }})
 
 ## Azure
 

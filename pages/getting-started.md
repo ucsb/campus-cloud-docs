@@ -3,7 +3,7 @@ layout: page
 title: "Get a Campus Cloud Account"
 description: How to request a new AWS account, Azure subscription, or GCP project through the UCSB Gateway procurement system
 permalink: /getting-started
-last_reviewed: 2026-10-21
+last_reviewed: 2026-12-14
 redirect_from:
   - /getting-started/
   - /getting-started/procurement
@@ -18,6 +18,11 @@ Before you start the procurement process, estimate your monthly spend.
 See [Costs & Billing]({{ "/docs/general/cost-management" | relative_url }}) for
 pricing calculators, UC enterprise discounts, baseline costs, and tips on
 managing your cloud budget.
+
+Need an AWS account for only a few days, for a class assignment or a quick
+experiment? Consider an
+[Innovation Sandbox]({{ "/docs/aws/innovation-sandbox" | relative_url }})
+account. You still start with the PO process below.
 
 ---
 
