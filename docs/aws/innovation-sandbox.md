@@ -70,7 +70,7 @@ for classes and hackathons.
 | | Innovation Sandbox | Regular account |
 |---|---|---|
 | **How long it lasts** | Up to 5 days per lease | Until you close it |
-| **Spending limit** | Up to $50 per lease; the lease ends when it's reached | None — [budget alerts]({{ "/docs/general/cost-management#budget-alerts" | relative_url }}) warn you but don't stop spending |
+| **Spending limit** | Up to $50 per lease; the lease ends when it's reached (see [Costs](#costs)) | None — [budget alerts]({{ "/docs/general/cost-management#budget-alerts" | relative_url }}) warn you but don't stop spending |
 | **When it ends** | Everything is deleted automatically | You decide; see [Close an Account]({{ "/docs/general/close-account" | relative_url }}) |
 | **Who has access** | One person per lease, assigned by the Cloud Team | Anyone you add through [Identity Manager](https://im.ucsb.edu), with one of four roles |
 | **Guardrails** | Sandbox guardrails: about 150 allowed services, us-east-1 and us-west-2 only (no Amazon Bedrock exception), and no reserved-capacity purchases | Full [UCSB guardrails]({{ "/docs/aws/guardrails" | relative_url }}) and NIST 800-171 controls |
@@ -78,14 +78,32 @@ for classes and hackathons.
 | **Campus network** | No | Available on request |
 | **How you get one** | Purchase Order (PO), then a ticket | PO |
 
-**About the spending limit:** AWS cost data can be up to a day behind, so a
-lease can go slightly over its limit before it ends. You will get email
-warnings as a lease approaches its limits. Your PO is charged for what was
-actually spent.
-
 For the full list of sandbox restrictions, see AWS's
 [allowed services](https://docs.aws.amazon.com/solutions/latest/innovation-sandbox-on-aws/allowed-services-reference.html)
 and [account pool guardrails](https://docs.aws.amazon.com/solutions/latest/innovation-sandbox-on-aws/account-pool-org-units.html).
+
+---
+
+## Costs
+
+Your PO pays only for what is used in your sandbox accounts while their leases
+are active. There's no setup fee, and you pay nothing for the sandbox service
+itself or for accounts waiting in the pool.
+
+* **Each lease can spend up to $50.** You'll get email warnings as a lease
+  approaches its limit, and the lease ends when the limit is reached.
+* **A lease can go a little over $50.** AWS cost data can be up to a day
+  behind, so spending can continue for a while after the limit is crossed. Your
+  PO is charged for what was actually spent.
+* **Billing works like a regular account.** UC's enterprise discount applies,
+  and charges are invoiced monthly against your PO. See
+  [Purchase Orders and Invoicing]({{ "/docs/general/cost-management#purchase-orders-and-invoicing" | relative_url }}).
+
+To estimate your PO, multiply the number of leases by $50 and add some room for
+overruns. For example, a class of 30 students with one lease each could spend
+up to about $1,500. To find out what your sandbox accounts have spent so far,
+open a
+[ServiceNow ticket](https://ucsb.service-now.com/it?id=it_sc_cat_item&sys_id=c60e6bf2dbf398900c2e38f0ad961908&sysparm_category=eb1eaff2dbf398900c2e38f0ad9619d5).
 
 ---
 
@@ -94,8 +112,7 @@ and [account pool guardrails](https://docs.aws.amazon.com/solutions/latest/innov
 1. **Create one PO** through the
    [Gateway procurement process]({{ "/getting-started" | relative_url }}).
    Fill out one form for your whole sandbox setup, however many accounts it
-   includes. To estimate the amount, multiply the number of leases you expect
-   by $50.
+   includes. To estimate the amount, see [Costs](#costs).
 2. **Open a
    [ServiceNow ticket](https://ucsb.service-now.com/it?id=it_sc_cat_item&sys_id=c60e6bf2dbf398900c2e38f0ad961908&sysparm_category=eb1eaff2dbf398900c2e38f0ad9619d5)**
    that says you want Innovation Sandbox accounts, and include:
