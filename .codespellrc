@@ -1,0 +1,10 @@
+[codespell]
+# Same conventions as campus-cloud-gcp-landing-zone, campus-cloud-azure-landing-zone
+# and campus-cloud-finops.
+# _site/ and vendor/ are Jekyll build output and bundled gems, not our prose.
+# assets/img/ holds screenshots and diagrams (binary).
+# Globs are *-prefixed so they match both local paths and the absolute paths CI
+# passes (/github/workspace/...).
+skip = *_site*,*vendor*,*assets/img*,*.git*
+# nd: Azure's ND-series GPU virtual machines ("NC/ND series" on the Research page).
+ignore-words-list = nd

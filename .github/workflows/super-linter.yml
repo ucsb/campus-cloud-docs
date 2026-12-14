@@ -1,0 +1,82 @@
+# Lints only the files changed in a push or PR. GitHub Pages builds and
+# publishes the site separately; a failure here doesn't block publishing, so
+# read the results on the PR before merging.
+#
+# Conventions copied from campus-cloud-gcp-landing-zone so the docs repo is not
+# the org's snowflake. Every VALIDATE_* = false below has a stated reason; a
+# disabled linter with no reason is how a lint suite becomes noise nobody reads.
+name: Lint Code Base
+
+on:
+  push:
+    branches: ["master"]
+  pull_request:
+    branches: ["master"]
+
+# Least-privilege token (CKV2_GHA_1); statuses:write lets super-linter report
+# per-linter commit statuses.
+permissions:
+  contents: read
+  packages: read
+  statuses: write
+
+jobs:
+  run-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        # Actions are pinned to commit SHAs (tags are mutable — zizmor unpinned-uses).
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full git history is needed for super-linter's changed-file list
+          fetch-depth: 0
+          # No job here pushes back to the repo — don't leave the token in .git/config (zizmor artipacked)
+          persist-credentials: false
+
+      - name: Lint Code Base
+        uses: super-linter/super-linter/slim@2da136927bd4a73596db63044b504547c62cb854 # v9.0.0
+        env:
+          VALIDATE_ALL_CODEBASE: false
+          DEFAULT_BRANCH: "master"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Linter configs (.codespellrc, .yaml-lint.yml, .markdownlint.jsonc)
+          # live at the repo root, not super-linter's default .github/linters/.
+          LINTER_RULES_PATH: "."
+          # Unlike the other repos, this one keeps markdownlint on: the site's
+          # pages are its product. .markdownlint.jsonc holds the Jekyll-aware
+          # settings (the same file the VS Code extension and local
+          # markdownlint-cli2 runs read).
+          MARKDOWN_CONFIG_FILE: ".markdownlint.jsonc"
+          # Excluded from ALL linting:
+          #   CLAUDE.md — its first line must be the "@AGENTS.md" import, which
+          #     markdownlint's first-line-heading rule (MD041) always flags.
+          #   assets/img/old/ — retired images, kept as they are (AGENTS.md).
+          FILTER_REGEX_EXCLUDE: ".*(CLAUDE\\.md|assets/img/old/).*"
+          # Prose-style linting (textlint) is off in every campus-cloud repo;
+          # AGENTS.md's writing guidelines are checked in review instead.
+          VALIDATE_NATURAL_LANGUAGE: false
+          # The _includes/ and pages/ HTML files are Liquid templates.
+          # htmlhint reads the Liquid tags as broken HTML, so every finding
+          # would be a false positive.
+          VALIDATE_HTML: false
+          # stylelint's default config enforces formatting style only; the CSS
+          # here overrides the remote theme and follows its conventions.
+          VALIDATE_CSS: false
+          # Prettier only enforces formatting style. yamllint, markdownlint and
+          # the JSON checks still run and cover correctness; the docs'
+          # formatting (tables, wrapping) is deliberate.
+          VALIDATE_CSS_PRETTIER: false
+          VALIDATE_HTML_PRETTIER: false
+          VALIDATE_JSON_PRETTIER: false
+          VALIDATE_JSONC_PRETTIER: false
+          VALIDATE_MARKDOWN_PRETTIER: false
+          VALIDATE_YAML_PRETTIER: false
+          # Biome formatting is style only, as above (the JSON checks still run).
+          VALIDATE_BIOME_FORMAT: false
+          # Copy-paste detection would flag the intended repetition: the same
+          # ServiceNow link and alert include appear on many pages by convention
+          # (AGENTS.md).
+          VALIDATE_JSCPD: false
+          # There is no infrastructure code here. Checkov still checks this
+          # workflow; trivy would be a second, untuned engine for the same file.
+          VALIDATE_TRIVY: false
