@@ -178,7 +178,7 @@ A budget alert emails you when your project's spending reaches a threshold. The
 Cloud Team sets one up for every funded project. You can add your own if you
 want different alerts.
 
-### The Cloud Team's Budget
+### Created For You
 
 When your project is set up, the Cloud Team creates a monthly budget for it.
 You can see it in the Google Cloud console under **Billing → Budgets & alerts**,
@@ -228,8 +228,8 @@ project, then go to **Billing → Budgets & alerts**. As you set it up:
     checked and set a low budget amount.
 * **Check the period if you choose yearly.** Google's yearly period is the
   calendar year, January through December. A yearly budget created mid-year
-  counts all spending since January 1. This is why the Cloud Team's budget is
-  monthly.
+  counts all spending since January 1. This is why the budget created for you
+  is monthly.
 
 A budget only sends notifications — it does not stop resources.
 
