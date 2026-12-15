@@ -2,7 +2,7 @@
 title: GCP Overview
 description: Overview of the UCSB Campus Cloud GCP environment — org hierarchy, folders, projects, regions, and what is pre-configured.
 permalink: /docs/gcp/
-last_reviewed: 2026-06-18
+last_reviewed: 2026-12-14
 ---
 
 # GCP at UCSB
@@ -60,8 +60,10 @@ When your project is provisioned, the Cloud Team will:
 * **Route notifications to your team** — Essential Contacts are configured
   automatically and point at your project's access groups, so security, billing,
   and operational notices reach the right people
-* **Set a billing budget alert** — Notifies you when spend approaches your
-  specified threshold (funded projects only)
+* **Set a monthly budget alert** — Emails your project's owners and billing
+  groups at 50%, 90%, and 100% of your monthly budget, and when spending is
+  forecast to pass it (funded projects only;
+  see [Budget Alerts]({{ "/docs/gcp/first-steps#step-8--budget-alerts-funded-projects" | relative_url }}))
 
 ---
 

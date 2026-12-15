@@ -2,7 +2,7 @@
 title: GCP First Steps
 description: What to do after your GCP project is provisioned — sign in, verify setup, deploy your first resource.
 permalink: /docs/gcp/first-steps
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-14
 redirect_from:
   - /docs/firststeps/gcpfirststeps
 ---
@@ -172,20 +172,71 @@ See [Tagging & Labels]({{ "/docs/general/tagging" | relative_url }}) for allowed
 
 ---
 
-## Step 8 — Verify Budget Alerts and Limits (Funded Projects)
+## Step 8 — Budget Alerts (Funded Projects)
 
-1. Navigate to **Billing → Budgets & alerts**.
-2. Confirm a billing budget exists for your project.
-3. The budget notifies you at 50%, 90%, and 100% of the budget by default.
+A budget alert emails you when your project's spending reaches a threshold. The
+Cloud Team sets one up for every funded project. You can add your own if you
+want different alerts.
 
-The Cloud Team creates this budget on your billing sub-account when your
-project is set up. To change it, open a
-[ServiceNow ticket](https://ucsb.service-now.com/it?id=it_sc_cat_item&sys_id=c60e6bf2dbf398900c2e38f0ad961908&sysparm_category=eb1eaff2dbf398900c2e38f0ad9619d5).
-You can also
-[create additional budgets](https://cloud.google.com/billing/docs/how-to/budgets)
-scoped to your own project.
+### The Cloud Team's Budget
+
+When your project is set up, the Cloud Team creates a monthly budget for it.
+You can see it in the Google Cloud console under **Billing → Budgets & alerts**,
+but you can't edit it.
+
+* **What it covers:** your project's spending each calendar month.
+* **Credits:** it counts your costs before credits are applied. That means it
+  warns you while a credit is being used up, not only after it runs out.
+* **Alerts:** when actual spending reaches 50%, 90%, and 100% of the monthly
+  amount. You also get an early warning when your spending is on pace to pass
+  100% by the end of the month (a forecast alert).
+* **Who gets the emails:** members of your project's owners group and billing
+  group, plus anyone with the Owner role on the project. To change who gets
+  them, change who is in those groups (see
+  [Adding and Removing Users]({{ "/docs/gcp/first-steps#adding-and-removing-users" | relative_url }})).
+
+To change the amount, open a
+[ServiceNow ticket](https://ucsb.service-now.com/it?id=it_sc_cat_item&sys_id=c60e6bf2dbf398900c2e38f0ad961908&sysparm_category=eb1eaff2dbf398900c2e38f0ad9619d5)
+and give a **monthly** amount in US dollars. If you have a yearly amount or a
+credit award, the Cloud Team divides it by 12 and rounds up to the nearest
+dollar. The minimum is $1 a month, for projects that expect no spending.
+
+### Optional: Create Your Own Budget
+
+You can add your own budget if you want other thresholds, more forecast alerts,
+or other recipients, such as a personal address. Project
+Owners and Editors can
+[create a budget](https://docs.cloud.google.com/billing/docs/how-to/budgets)
+without access to the billing account. In the Google Cloud console, select your
+project, then go to **Billing → Budgets & alerts**. As you set it up:
+
+* **Scope it to your project only.** This makes the **Email alerts to project
+  owners** option available.
+* **Choose who gets the emails.**
+  * **Email alerts to project owners** emails people with the Owner role on
+    your project. It is a Preview (pre-release) feature, and it may not reach
+    people who get the Owner role through your project's owners group. Don't
+    rely on it alone.
+  * **Cloud Monitoring email channels** let you add up to 5 email addresses,
+    such as your own address or a lab mailing list. Add at least one.
+* **Decide how to count credits.** By default, a budget subtracts credits from
+  your costs. While credits cover your usage, the budget sees $0 of spending and
+  sends no alerts.
+  * To be warned as you use up a credit, uncheck that credit type under
+    **Savings** (usually **Promotional credits**).
+  * To be warned only about spending that credits don't cover, leave credits
+    checked and set a low budget amount.
+* **Check the period if you choose yearly.** Google's yearly period is the
+  calendar year, January through December. A yearly budget created mid-year
+  counts all spending since January 1. This is why the Cloud Team's budget is
+  monthly.
 
 A budget only sends notifications — it does not stop resources.
+
+Google also sends cost anomaly alerts (warnings about unusual spikes in
+spending), but only to people who manage the billing account. Don't count on
+receiving them. Your project's budget alerts are how you will hear about
+unexpected spending.
 
 ### Spend Cap Budgets
 
